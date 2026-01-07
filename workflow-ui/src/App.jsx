@@ -3,6 +3,7 @@ import './App.css'
 import WorkflowList from './components/WorkflowList'
 import WorkflowStatus from './components/WorkflowStatus'
 import CustomWorkflow from './components/CustomWorkflow'
+import ExecutionHistory from './components/ExecutionHistory'
 import { runWorkflow } from './services/api'
 
 function App() {
@@ -32,6 +33,8 @@ function App() {
               setActiveRunId(runId);
             }} />
           </div>
+
+          <ExecutionHistory />
         </div>
         
         {activeRunId && (

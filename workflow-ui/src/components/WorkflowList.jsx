@@ -32,14 +32,37 @@ const WorkflowList = ({ onRun }) => {
     }
   };
 
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const filteredWorkflows = workflows.filter(wf => 
+    wf.id.toLowerCase().includes(searchTerm.toLowerCase()) || 
+    wf.description.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   if (loading) return <div>Loading workflows...</div>;
   if (error) return <div style={{color: 'red'}}>{error}</div>;
 
   return (
     <div className="workflow-list">
       <h2>Available Workflows</h2>
+      
+      <input 
+        type="text" 
+        placeholder="Search workflows by ID or description..." 
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+        style={{
+          width: '100%',
+          padding: '10px',
+          marginBottom: '20px',
+          borderRadius: '4px',
+          border: '1px solid #ddd',
+          fontSize: '16px'
+        }}
+      />
+
       <div className="grid">
-        {workflows.map(wf => (
+        {filteredWorkflows.map(wf => (
           <div key={wf.id} className="card">
             <h3>{wf.id}</h3>
             <p>{wf.description}</p>
@@ -47,6 +70,12 @@ const WorkflowList = ({ onRun }) => {
             <button onClick={() => handleRun(wf.id)}>Run Workflow</button>
           </div>
         ))}
+        
+        {filteredWorkflows.length === 0 && (
+          <div style={{gridColumn: '1/-1', textAlign: 'center', color: '#666'}}>
+            No workflows found matching "{searchTerm}"
+          </div>
+        )}
       </div>
     </div>
   );
